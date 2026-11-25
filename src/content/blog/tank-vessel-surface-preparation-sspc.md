@@ -68,6 +68,8 @@ Tank surface preparation and coating work requires the tank to be out of service
 
 **Blasting and coating sequence.** The blast-to-coat window — the time between surface preparation and primer application — must be minimized. Freshly blasted steel in a humid environment begins to flash rust within hours. In a tank interior where humidity is elevated from residual cleaning water vapor, the window can be shorter than on an exterior job. The blast crew and coating crew should be coordinated to prime the same day as blast completion.
 
+**Removing an old rubber lining.** When the existing lining is rubber, removal and steel repair can take more of the outage than blasting does. We cover that in [Removing Failed Rubber Linings from Industrial Tanks Before Relining](/blog/rubber-lining-removal-industrial-tanks/).
+
 **Cure time.** High-performance tank lining systems require full cure before the tank is returned to service. Cure time depends on the coating system, film thickness, and temperature during cure. Epoxy systems typically require 7 to 14 days at 70°F for full cure before immersion service. Cutting the cure period short to return the tank to service is a coating failure risk.
 
 **Holiday testing.** Before the tank is returned to service, the coating film should be tested for pinholes and discontinuities using a holiday detector (spark tester). Any holidays — points where the electrical circuit completes through a coating defect — are repaired before flooding. A tank returned to service with undetected holidays will fail at those points under immersion conditions.
