@@ -9,7 +9,7 @@ draft: false
 
 Abrasive blasting is the standard for preparing steel for coating. But on a lot of repair work, setting up a blast is out of proportion to the job. Ten feet of weld seam. A few corroded spots on a beam over running equipment. A touch-up next to a clean room. You can't justify full containment, and you can't throw abrasive around.
 
-That's where bristle blasting comes in. It's a power tool method, but it does more than a wire wheel or grinder.
+That's where bristle blasting comes in. Blasting Jack bristle blasts in-house for exactly this kind of work. It's a power tool method, but it does more than a wire wheel or grinder.
 
 ## What Bristle Blasting Is
 
@@ -61,8 +61,8 @@ Send us:
 3. **The prep spec** — the SSPC standard and profile range from the coating spec or data sheet
 4. Anything about the **surroundings** that limits dust, noise, or access
 
-We'll tell you whether power tool prep fits or whether contained abrasive blasting is the better call.
+We do both bristle blasting and abrasive blasting, so we'll tell you which one fits the spec and the site — and if it's a mix, we'll do both.
 
 ---
 
-Blasting Jack provides [steel surface preparation](/services/steel-surface-preparation/) for structural steel, equipment, and repair work across Michigan, to the SSPC standard and profile your coating spec calls for. [Contact us](/#contact) with photos, the repair area, and your prep spec.
+Blasting Jack provides bristle blasting and [steel surface preparation](/services/steel-surface-preparation/) for weld seams, structural steel, equipment, and repair work across Michigan, to the SSPC standard and profile your coating spec calls for. [Contact us](/#contact) with photos, the repair area, and your prep spec.

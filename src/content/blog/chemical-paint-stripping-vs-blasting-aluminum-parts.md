@@ -62,8 +62,8 @@ Send us:
 4. **Monthly quantity**, or whether this is a one-time batch
 5. Any **tolerances or surfaces** that can't change
 
-We'll tell you whether blasting fits the part. If it doesn't, we'll say so.
+We do industrial chemical paint stripping and blasting in-house, so we don't have a reason to push one over the other. We'll strip a sample part and recommend the method that fits.
 
 ---
 
-Blasting Jack provides [coating removal](/services/coating-removal/) for steel, aluminum, and equipment parts across Michigan, with media and pressure matched to the substrate. [Contact us](/#contact) with the substrate, coating type, part photos, and monthly quantity.
+Blasting Jack provides industrial chemical paint stripping and [coating removal](/services/coating-removal/) for aluminum parts, detailed metalwork, steel, and equipment across Michigan, with the stripper or blast media matched to the substrate. [Contact us](/#contact) with the substrate, coating type, part photos, and monthly quantity.
