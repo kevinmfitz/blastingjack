@@ -1,136 +1,249 @@
 ---
-// Customer logo strip with a "See all customers" drop-down.
+// "Companies We've Worked For": a featured row of logos, then the rest drop down
+// when the section is scrolled into view (same format as the Endurance Painting clients section).
 // To add a customer: drop the logo in src/assets/images/customers/, import it, and add it to `customers`.
-// Set `tall: true` on square-ish logos so they don't look tiny next to wide wordmarks.
-// The first `stripCount` customers show in the strip; every customer shows in the drop-down grid.
+// The first `featuredCount` show in the top row; the rest are in the drop-down.
+// Set `wide: true` on long, thin wordmarks so they get the full card width.
 import { Image } from "astro:assets";
 
 import ford from "../assets/images/customers/customer-ford.png";
-import dte from "../assets/images/customers/customer-dte.png";
-import blastone from "../assets/images/customers/customer-blastone.webp";
-import luxwall from "../assets/images/customers/customer-luxwall.png";
-import jiffy from "../assets/images/customers/customer-jiffy-mix.png";
-import michiganSugar from "../assets/images/customers/customer-michigan-sugar.png";
-import nlb from "../assets/images/customers/customer-nlb-corp.png";
-import bwd from "../assets/images/customers/customer-bwd-technologies.png";
 import umich from "../assets/images/customers/customer-university-of-michigan.png";
+import dte from "../assets/images/customers/customer-dte.png";
 import rivian from "../assets/images/customers/customer-rivian.png";
 import kelloggs from "../assets/images/customers/customer-kelloggs.png";
-import crane from "../assets/images/customers/customer-crane-technologies.png";
 import meijer from "../assets/images/customers/customer-meijer.png";
+import michiganSugar from "../assets/images/customers/customer-michigan-sugar.png";
+import jiffy from "../assets/images/customers/customer-jiffy-mix.png";
+import luxwall from "../assets/images/customers/customer-luxwall.png";
+import nlb from "../assets/images/customers/customer-nlb-corp.png";
+import blastone from "../assets/images/customers/customer-blastone.webp";
+import crane from "../assets/images/customers/customer-crane-technologies.png";
+import bwd from "../assets/images/customers/customer-bwd-technologies.png";
 import clearvue from "../assets/images/customers/customer-clearvue-disposal.png";
 
 const customers = [
-  { src: ford, name: "Ford" },
-  { src: umich, name: "University of Michigan", tall: true },
-  { src: dte, name: "DTE Energy" },
-  { src: rivian, name: "Rivian" },
-  { src: kelloggs, name: "Kellogg's" },
-  { src: meijer, name: "Meijer" },
-  { src: michiganSugar, name: "Michigan Sugar", tall: true },
-  { src: jiffy, name: "\"JIFFY\" Mix" },
-  { src: luxwall, name: "LuxWall" },
-  { src: nlb, name: "NLB Corp." },
-  { src: blastone, name: "BlastOne" },
-  { src: crane, name: "Crane Technologies" },
-  { src: bwd, name: "BWD Technologies" },
-  { src: clearvue, name: "ClearVue Dumpster & Disposal" },
+  { src: ford, alt: "Ford Motor Company logo" },
+  { src: umich, alt: "University of Michigan logo" },
+  { src: dte, alt: "DTE Energy logo" },
+  { src: rivian, alt: "Rivian logo", wide: true },
+  { src: kelloggs, alt: "Kellogg's logo" },
+  { src: meijer, alt: "Meijer logo" },
+  { src: michiganSugar, alt: "Michigan Sugar logo" },
+  { src: jiffy, alt: "\"JIFFY\" Mix logo", wide: true },
+  { src: luxwall, alt: "LuxWall logo", wide: true },
+  { src: nlb, alt: "NLB Corp. logo" },
+  { src: blastone, alt: "BlastOne logo", wide: true },
+  { src: crane, alt: "Crane Technologies logo", wide: true },
+  { src: bwd, alt: "BWD Technologies logo" },
+  { src: clearvue, alt: "ClearVue Dumpster & Disposal logo", wide: true },
 ];
 
-const stripCount = 6;
-const strip = customers.slice(0, stripCount);
+const featuredCount = 6;
+const featured = customers.slice(0, featuredCount);
+const more = customers.slice(featuredCount);
 ---
 
-<section class="py-10 md:py-12 bg-white border-b border-gray-100" aria-labelledby="customers-heading">
-  <div class="max-w-[1400px] mx-auto px-6">
-    <h2 id="customers-heading" class="text-center text-[13px] md:text-[14px] font-semibold uppercase tracking-[0.14em] text-body">
-      Companies We've Worked For
-    </h2>
-
-    <!-- Strip -->
-    <ul class="mt-7 flex flex-wrap items-center justify-center gap-x-10 gap-y-6 md:gap-x-14">
-      {strip.map((c, i) => (
-        <li class={i >= 4 ? "hidden md:block" : ""}>
-          <Image
-            src={c.src}
-            alt={c.name}
-            height={128}
-            class:list={[c.tall ? "h-[48px] md:h-[62px]" : "h-[34px] md:h-[44px]", "w-auto max-w-[150px] md:max-w-[180px] object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition duration-300"]}
-          />
+<section class="clients-section" id="clients">
+  <div class="clients-wrapper">
+    <h2 class="clients-heading font-heading">Companies We've Worked For</h2>
+    <p class="clients-subheading">
+      From automakers and utilities to Michigan manufacturers and food producers, these are some of the companies that have trusted our crews.
+    </p>
+    <ul class="clients-grid">
+      {featured.map((c) => (
+        <li class:list={["client-logo", { "client-logo--wide": c.wide }]} style="--i:0">
+          <Image src={c.src} alt={c.alt} height={128} loading="lazy" />
         </li>
       ))}
     </ul>
-
-    <div class="mt-7 text-center">
-      <button
-        type="button"
-        id="customers-toggle"
-        aria-expanded="false"
-        aria-controls="customers-panel"
-        class="inline-flex items-center gap-2 text-[15px] font-semibold text-heading border-2 border-heading px-5 py-2.5 hover:bg-primary hover:border-primary hover:text-white transition-colors duration-300"
-      >
-        <span data-label>See All Customers</span>
-        <svg data-chevron class="transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
-    </div>
-
-    <!-- Drop-down: every customer -->
-    <div id="customers-panel" class="customers-panel" data-open="false">
-      <div class="overflow-hidden">
-        <ul class="mt-8 flex flex-wrap justify-center gap-3 md:gap-4">
-          {customers.map((c) => (
-            <li class="w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.5rem)] lg:w-[calc(20%-0.8rem)] flex flex-col items-center justify-center gap-3 bg-light-bg border border-gray-100 px-4 py-6 md:py-8">
-              <Image
-                src={c.src}
-                alt={c.name}
-                height={160}
-                class:list={[c.tall ? "h-[64px] md:h-[80px]" : "h-[44px] md:h-[56px]", "w-auto max-w-full object-contain"]}
-              />
-              <span class="text-[13px] text-body text-center leading-tight">{c.name}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div class="clients-more">
+      <ul class="clients-grid clients-grid--more">
+        {more.map((c, i) => (
+          <li class:list={["client-logo", { "client-logo--wide": c.wide }]} style={`--i:${i}`}>
+            <Image src={c.src} alt={c.alt} height={128} loading="lazy" />
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
 
 <style>
-  .customers-panel {
+  .clients-section {
+    padding: 80px 68px 40px;
+    background: #fff;
+  }
+
+  .clients-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .clients-heading {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .clients-subheading {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-body, #666);
+    max-width: 700px;
+    margin: 0 auto 48px;
+  }
+
+  .clients-grid {
+    --cols: 6;
+    --gap: 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
+  }
+
+  .clients-grid--more {
+    padding-top: var(--gap);
+  }
+
+  .client-logo {
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 110px;
+    padding: 16px 18px;
+    background: #fff;
+    border: 1px solid #ececec;
+    border-radius: 6px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  /* Long, thin wordmarks get the full card width */
+  .client-logo--wide {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .client-logo:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  }
+
+  .client-logo :global(img) {
+    max-width: 100%;
+    max-height: 64px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* Collapsed until scrolled into view (only when JS is running) */
+  .clients-section.js-clients .clients-more {
     display: grid;
     grid-template-rows: 0fr;
-    visibility: hidden;
-    transition: grid-template-rows 400ms ease, visibility 0s linear 400ms;
+    transition: grid-template-rows 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .customers-panel[data-open="true"] {
+
+  .clients-section.js-clients .clients-more > .clients-grid {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .clients-section.js-clients .clients-grid--more .client-logo {
+    opacity: 0;
+    transform: translateY(-24px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    transition-delay: calc(0.25s + var(--i) * 0.06s), calc(0.25s + var(--i) * 0.06s), 0s, 0s;
+  }
+
+  .clients-section.js-clients.is-open .clients-more {
     grid-template-rows: 1fr;
-    visibility: visible;
-    transition: grid-template-rows 400ms ease, visibility 0s;
   }
+
+  .clients-section.js-clients.is-open .clients-grid--more .client-logo {
+    opacity: 1;
+    transform: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .customers-panel,
-    .customers-panel[data-open="true"] {
+    .clients-section.js-clients .clients-more,
+    .clients-section.js-clients .clients-grid--more .client-logo {
       transition: none;
+    }
+  }
+
+  @media (max-width: 968px) {
+    .clients-section {
+      padding: 60px 40px 30px;
+    }
+    .clients-heading {
+      font-size: 36px;
+    }
+    .clients-subheading {
+      font-size: 15px;
+      margin-bottom: 40px;
+    }
+    .clients-grid {
+      --cols: 3;
+      --gap: 14px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .clients-section {
+      padding: 50px 20px 20px;
+    }
+    .clients-heading {
+      font-size: 32px;
+    }
+    .clients-subheading {
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+    .clients-grid {
+      --cols: 2;
+      --gap: 10px;
+    }
+    .client-logo {
+      height: 84px;
+      padding: 12px 14px;
+    }
+    .client-logo :global(img) {
+      max-height: 48px;
     }
   }
 </style>
 
 <script>
-  function initCustomers() {
-    const btn = document.getElementById("customers-toggle");
-    const panel = document.getElementById("customers-panel");
-    if (!btn || !panel || btn.dataset.bound) return;
-    btn.dataset.bound = "1";
-    const label = btn.querySelector("[data-label]") as HTMLElement;
-    const chevron = btn.querySelector("[data-chevron]") as HTMLElement;
-    btn.addEventListener("click", () => {
-      const open = btn.getAttribute("aria-expanded") !== "true";
-      btn.setAttribute("aria-expanded", String(open));
-      panel.dataset.open = String(open);
-      label.textContent = open ? "Hide Customers" : "See All Customers";
-      chevron.style.transform = open ? "rotate(180deg)" : "";
-    });
+  // Featured logos first; the rest drop down when the section is scrolled into view
+  function initClients() {
+    const section = document.querySelector<HTMLElement>(".clients-section");
+    if (!section || section.dataset.bound) return;
+    section.dataset.bound = "1";
+    if (!("IntersectionObserver" in window)) return; // no JS reveal: everything stays visible
+    section.classList.add("js-clients");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            section.classList.add("is-open");
+            observer.disconnect();
+          }
+        });
+      },
+      { rootMargin: "0px 0px -35% 0px" }
+    );
+    observer.observe(section.querySelector(".clients-grid")!);
   }
-  initCustomers();
-  document.addEventListener("astro:page-load", initCustomers);
+  initClients();
+  document.addEventListener("astro:page-load", initClients);
 </script>
