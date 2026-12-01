@@ -49,19 +49,19 @@ import partnerAmpp from "../assets/images/partner-ampp.webp";
 
 const challenges = [
   {
-    title: "Corrosion & Wear",
-    desc: "Old coatings and rust are deteriorating your valuable equipment over time, leading to expensive repairs.",
-    icon: "rust",
-  },
-  {
-    title: "Project Delays",
-    desc: "Unreliable contractors and slow work processes are delaying your project timelines, harming your business.",
+    title: "Shutdown Time Is Money",
+    desc: "Every hour your line, tank, or building is down costs you. We plan the work around your shutdown window so you're back in service when you need to be.",
     icon: "clock",
   },
   {
-    title: "Safety & Quality Concerns",
-    desc: "Improper preparation and low-quality work can lead to safety issues and coatings that don't last long-term.",
+    title: "Containment Done Right",
+    desc: "Blast media and dust in the wrong place can shut down more than the area being blasted. We walk the site first so containment is planned, not improvised.",
     icon: "shield",
+  },
+  {
+    title: "Prep That Holds Up",
+    desc: "Most early coating failures come back to poor surface prep. Doing it right the first time means you don't pay for a second shutdown.",
+    icon: "rust",
   },
 ];
 
@@ -82,10 +82,34 @@ const whyUs = [
 ];
 
 const processSteps = [
-  { num: "01", title: "Consultation & Planning", icon: "fa-clipboard-list" },
-  { num: "02", title: "Preparation & Blasting", icon: "fa-gear" },
-  { num: "03", title: "Coating Application", icon: "fa-paint-roller" },
-  { num: "04", title: "Final Inspection & Aftercare", icon: "fa-clipboard-check" },
+  { num: "01", title: "Site Walkthrough", icon: "fa-clipboard-list", desc: "Before we price the job, we walk the site with you or meet with your team. Surfaces, access, what needs protecting, and how long you can be down." },
+  { num: "02", title: "Containment & Setup", icon: "fa-gear", desc: "Equipment, product, and nearby areas get protected before blasting starts. Containment is matched to what we found on the walkthrough." },
+  { num: "03", title: "Blasting & Coating", icon: "fa-paint-roller", desc: "The work runs on the schedule we agreed to, built around your shutdown window, with the surface prepped to the spec the coating calls for." },
+  { num: "04", title: "Final Inspection & Aftercare", icon: "fa-clipboard-check", desc: "We go over the finished work with you, clean up, and leave the area ready to go back into service." },
+];
+
+const faqs = [
+  {
+    q: "How long will we be shut down?",
+    a: "It depends on the job, which is why we walk the site first. We build the schedule around your shutdown window and tell you up front what's realistic, not what you want to hear.",
+  },
+  {
+    q: "Why do you need a walkthrough before giving a price?",
+    a: "Quotes done from a few photos miss things: tight access, equipment that has to be protected, ventilation, what's under the old coating. Seeing it in person lets us plan containment and price the job right, so there are no surprises once the work starts.",
+  },
+  {
+    q: "Will dust and blast media get into the rest of my facility?",
+    a: "Not if containment is planned properly, and that's what the walkthrough is for. We figure out what needs to be sealed off and protected before we set up.",
+    link: { href: "/services/containment-site-protection/", label: "More on containment & site protection" },
+  },
+  {
+    q: "Isn't the lowest bid the cheapest option?",
+    a: "Not if the prep is wrong. A coating that fails early means paying for the job again, plus another shutdown. Compare what each bid actually includes: containment, surface prep standard, and schedule.",
+  },
+  {
+    q: "What if we end up going with another contractor?",
+    a: "That's your call. But after our walkthrough, you'll know what your job actually takes: the containment, the prep, the schedule. Hold every bidder to that standard. Any contractor who skipped those steps in their quote will have a hard time explaining why.",
+  },
 ];
 
 const featuredPoster = await getImage({ src: featuredVideoPoster, width: 760, format: "webp" });
@@ -172,7 +196,7 @@ const partners = [
             We Understand Your Challenges
           </h2>
           <p class="text-body mt-6">
-            We know that industrial projects come with a unique set of challenges. From protecting valuable assets to meeting tight deadlines, you need a partner who understands what's at stake.
+            When a line, tank, or structure is down for blasting, you pay twice: once for the work and once for lost production. You need a crew that shows up with a plan, keeps the mess contained, and finishes on schedule.
           </p>
           <a
             href="#contact"
@@ -477,6 +501,9 @@ const partners = [
       <h2 class="font-heading text-[32px] md:text-[48px] font-medium leading-[1.2] tracking-[-0.045em] text-center reveal">
         From Rust to Ready: Our 4-Step Process
       </h2>
+      <p class="text-body text-center max-w-[760px] mx-auto mt-4 reveal">
+        Never hired a blasting contractor before? Here's how a job with us works, start to finish.
+      </p>
       <div class="relative mt-14 reveal" style="transition-delay:150ms">
         <!-- Connecting line (desktop only) -->
         <div class="hidden lg:block absolute top-7 left-[12.5%] right-[12.5%] h-[2px] bg-dark/80 z-0"></div>
@@ -488,9 +515,30 @@ const partners = [
               </div>
               <span class="font-heading text-[14px] text-body mt-4 block">{step.num}</span>
               <h3 class="font-heading text-[18px] md:text-[20px] font-semibold text-heading mt-1">{step.title}</h3>
+              <p class="text-body text-[15px] mt-3 leading-relaxed max-w-[300px] mx-auto">{step.desc}</p>
             </div>
           ))}
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Common Questions -->
+  <section class="py-16 md:py-24 bg-white border-t border-gray-100">
+    <div class="max-w-[1000px] mx-auto px-6">
+      <h2 class="font-heading text-[32px] md:text-[48px] font-medium leading-[1.2] tracking-[-0.045em] text-center reveal">
+        Common Questions
+      </h2>
+      <div class="mt-12 space-y-4 stagger-children">
+        {faqs.map((item) => (
+          <div class="bg-white border border-gray-100 p-6 md:p-8 shadow-sm">
+            <h3 class="font-heading text-[18px] md:text-[20px] font-semibold text-heading">{item.q}</h3>
+            <p class="text-body text-[16px] mt-3 leading-relaxed">{item.a}</p>
+            {item.link && (
+              <a href={item.link.href} class="inline-block mt-3 text-primary font-semibold hover:underline">{item.link.label} &rarr;</a>
+            )}
+          </div>
+        ))}
       </div>
     </div>
   </section>
