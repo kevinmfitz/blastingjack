@@ -56,6 +56,22 @@ import PageBanner from "../../components/PageBanner.astro";
     </div>
   </section>
 
+  <!-- Cleaning vs. surface profile -->
+  <section class="pb-16 md:pb-20 bg-white">
+    <div class="max-w-[1400px] mx-auto px-6">
+      <div class="border-l-4 border-primary bg-light-bg p-6 md:p-8 max-w-[1000px]">
+        <h2 class="font-heading text-[24px] md:text-[30px] font-semibold text-heading leading-[1.2]">Do I need cleaning or a surface profile?</h2>
+        <p class="text-body text-[17px] mt-4 leading-relaxed">
+          If a new coating is going on, you almost always need a surface profile, and abrasive blasting is the method that cleans and profiles in one step. If the goal is only to get grease, oil, or buildup off equipment that isn't being recoated, <a href="/services/dry-ice-blasting/" class="text-primary font-semibold hover:underline">dry ice blasting</a> may fit better. If dry dust is the problem, look at <a href="/services/vapor-dustless-blasting/" class="text-primary font-semibold hover:underline">vapor blasting</a>.
+        </p>
+        <p class="text-body text-[17px] mt-4 leading-relaxed">
+          <strong>Have a coating spec or product data sheet?</strong> Send it with your request. It states the SSPC cleanliness level and profile range the coating needs, which tells us how to blast it and what documentation, like profile readings, the job calls for. See the FAQs below on prep standards, profile, and readings.
+        </p>
+        <a href="/blasting-surface-prep-guide/#compare" data-track="Compare Methods Click" class="inline-block mt-5 text-primary font-semibold hover:underline text-[17px]">Compare abrasive, vapor, and dry ice blasting &rarr;</a>
+      </div>
+    </div>
+  </section>
+
   <section class="py-16 md:py-20 bg-light-bg">
     <div class="max-w-[1400px] mx-auto px-6">
       <h2 class="font-heading text-[28px] md:text-[36px] font-semibold text-heading leading-[1.2] tracking-[-0.03em] mb-10">
@@ -119,6 +135,44 @@ import PageBanner from "../../components/PageBanner.astro";
             <p class="text-body text-[16px]">{item.a}</p>
           </div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Job examples + next step -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="max-w-[1100px] mx-auto px-6 grid lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-heading text-[26px] md:text-[32px] font-semibold text-heading leading-[1.2]">Related job examples</h2>
+        <div class="mt-6 space-y-3">
+          {[
+            { href: "/gallery/taylor-structural-steel-blast-prime/", title: "New Construction Structural Steel Blast & Prime", label: "Gallery Project" },
+            { href: "/gallery/mobile-blasting-mill-scale-pipes/", title: "Mobile Blasting: Removing Mill Scale for a Pipe Manufacturer", label: "Gallery Project" },
+            { href: "/blog/production-abrasive-blasting-aluminum-steel/", title: "Repeat-Batch Abrasive Blasting for Aluminum and Steel", label: "Article" },
+          ].map(item => (
+            <a href={item.href} class="flex items-start gap-3 p-4 border border-gray-100 hover:border-primary/40 hover:shadow-md transition-all">
+              <span class="text-primary font-bold">→</span>
+              <div>
+                <div class="font-heading font-semibold text-heading text-[16px]">{item.title}</div>
+                <div class="text-body text-[13px] mt-0.5">{item.label}</div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div>
+        <h2 class="font-heading text-[26px] md:text-[32px] font-semibold text-heading leading-[1.2]">Discuss your project</h2>
+        <p class="text-body text-[16px] mt-4">Have these handy when you reach out:</p>
+        <ul class="mt-3 space-y-2">
+          {["Photos of the surface and the area around it", "What's on it: rust, mill scale, or which coating", "Square footage or piece count", "The coating spec or product data sheet", "Your schedule or shutdown window"].map(t => (
+            <li class="text-body text-[16px] flex gap-2"><span class="text-primary shrink-0">→</span>{t}</li>
+          ))}
+        </ul>
+        <p class="text-body text-[15px] mt-4">Photos and spec sheets can be emailed to <a href="mailto:info@blastingjack.com" class="text-primary font-semibold hover:underline">info@blastingjack.com</a>.</p>
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <a href="/#contact" data-track="Discuss Project Click" class="inline-block text-center bg-primary text-white font-semibold text-[17px] px-[32px] py-[16px] border-2 border-primary hover:bg-primary-hover transition-colors">Discuss Your Project</a>
+          <a href="tel:8106026809" class="inline-flex items-center justify-center gap-2 text-primary font-semibold text-[17px] px-[32px] py-[16px] border-2 border-primary hover:bg-primary hover:text-white transition-colors"><i class="fa-solid fa-phone" aria-hidden="true"></i> Talk to an Expert</a>
+        </div>
       </div>
     </div>
   </section>

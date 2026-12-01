@@ -102,6 +102,13 @@ const pageSchemas = [businessSchema, breadcrumbSchema, ...schema].filter(Boolean
       document.addEventListener("click", (event) => {
         const link = (event.target as Element | null)?.closest?.('a[href^="tel:"]');
         if (link) track("Phone Click", { page: location.pathname });
+        // Guide/CTA clicks marked with data-track (e.g. "Compare Methods Click"). Page path and method only, no PII.
+        const tagged = (event.target as Element | null)?.closest?.("[data-track]") as HTMLElement | null;
+        if (tagged?.dataset.track) {
+          const props: Record<string, string> = { page: location.pathname };
+          if (tagged.dataset.trackMethod) props.method = tagged.dataset.trackMethod;
+          track(tagged.dataset.track, props);
+        }
       });
     </script>
   </body>

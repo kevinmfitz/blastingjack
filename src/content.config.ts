@@ -12,6 +12,13 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     heroImage: z.string().optional(),
+    // Optional "next step" box at the end of a post: points to a service page and lists what to have ready.
+    nextStep: z.object({
+      heading: z.string(),
+      service: z.object({ href: z.string(), label: z.string() }),
+      intro: z.string(),
+      bring: z.array(z.string()),
+    }).optional(),
   }),
 });
 

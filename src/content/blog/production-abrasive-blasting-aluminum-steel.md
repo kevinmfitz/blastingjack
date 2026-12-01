@@ -5,6 +5,15 @@ pubDate: 2026-04-14
 author: "Blasting Jack Team"
 tags: ["Abrasive Blasting", "production abrasive blasting", "aluminum blasting", "steel fabrications", "OEM suppliers", "Metro Detroit"]
 draft: false
+nextStep:
+  heading: "Quoting a recurring blasting job?"
+  service: { href: "/services/steel-surface-preparation/", label: "Steel Surface Preparation" }
+  intro: "Per-piece pricing comes from the part, the finish, and the volume. Have these handy:"
+  bring:
+    - "Part drawings"
+    - "Quantities: pieces per lot and monthly volume"
+    - "Finish requirements: SSPC grade and profile, or a finish sample"
+    - "Material (steel, aluminum, or both) and required turnaround"
 ---
 
 When blasting is a regular step in your production, the job isn't one big project. It's the same part, every week or every month, and it has to come back the same every time. For OEM suppliers and fabricators sending out recurring lots, the questions are about consistency, handling, and what's in the per-piece price.

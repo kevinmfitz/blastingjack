@@ -85,6 +85,23 @@ const articleSchema = {
         <Content />
       </div>
 
+      {post.data.nextStep && (
+        <aside class="mt-12 border-l-4 border-primary bg-light-bg p-6 md:p-8">
+          <h2 class="font-heading text-[24px] font-semibold text-heading leading-[1.25]">{post.data.nextStep.heading}</h2>
+          <p class="text-body text-[16px] mt-3 leading-relaxed">{post.data.nextStep.intro}</p>
+          <ul class="mt-4 space-y-2">
+            {post.data.nextStep.bring.map((item) => (
+              <li class="text-body text-[16px] flex gap-2"><span class="text-primary shrink-0">→</span>{item}</li>
+            ))}
+          </ul>
+          <p class="text-body text-[15px] mt-4">Photos, drawings, and spec sheets can be emailed to <a href="mailto:info@blastingjack.com" class="text-primary font-semibold hover:underline">info@blastingjack.com</a>.</p>
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <a href="/#contact" data-track="Discuss Project Click" class="inline-block text-center bg-primary text-white font-semibold text-[17px] px-[28px] py-[14px] border-2 border-primary hover:bg-primary-hover transition-colors">Discuss Your Project</a>
+            <a href={post.data.nextStep.service.href} class="inline-block text-center text-primary font-semibold text-[17px] px-[28px] py-[14px] border-2 border-primary hover:bg-primary hover:text-white transition-colors">{post.data.nextStep.service.label} &rarr;</a>
+          </div>
+        </aside>
+      )}
+
       <!-- Back link -->
       <div class="mt-14 pt-8 border-t border-gray-200">
         <a

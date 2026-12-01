@@ -3,6 +3,9 @@ import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import PageBanner from "../../components/PageBanner.astro";
+import { getImage } from "astro:assets";
+import cncPoster from "../../assets/images/gallery-work-114.jpg";
+const poster = await getImage({ src: cncPoster, width: 760, format: "webp" });
 ---
 
 <Layout
@@ -52,6 +55,39 @@ import PageBanner from "../../components/PageBanner.astro";
             </ul>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Is dry ice the right fit? -->
+  <section class="pb-16 md:pb-20 bg-white">
+    <div class="max-w-[1400px] mx-auto px-6">
+      <div class="border-l-4 border-primary bg-light-bg p-6 md:p-8 max-w-[1100px]">
+        <h2 class="font-heading text-[24px] md:text-[30px] font-semibold text-heading leading-[1.2]">Is dry ice the right fit for my equipment?</h2>
+        <div class="mt-6 grid md:grid-cols-3 gap-6">
+          <div>
+            <h3 class="font-heading text-[17px] font-semibold text-heading">Typically used to clean</h3>
+            <ul class="mt-2 space-y-1.5 text-body text-[15px]">
+              {["Grease, oil, and lube on production machinery", "Drawing compound and buildup on presses and dies", "Grime and metal shavings on CNC machines", "Soot, ink, and adhesive residue", "Dust and oil film in electrical cabinets, with safety approval"].map(t => <li class="flex gap-2"><span class="text-primary shrink-0">→</span>{t}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-heading text-[17px] font-semibold text-heading">Site conditions that change the plan</h3>
+            <ul class="mt-2 space-y-1.5 text-body text-[15px]">
+              {["Ventilation, especially in pits and enclosed areas where CO₂ collects", "Lockout/tagout and anything that has to stay energized", "Noise near other workers", "Compressed air and power available on site", "Dry ice delivery timed to your work window"].map(t => <li class="flex gap-2"><span class="text-primary shrink-0">→</span>{t}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-heading text-[17px] font-semibold text-heading">When another method may fit</h3>
+            <ul class="mt-2 space-y-1.5 text-body text-[15px]">
+              <li class="flex gap-2"><span class="text-primary shrink-0">→</span><span>Heavy rust, mill scale, or coating prep: <a href="/services/abrasive-blasting/" class="text-primary font-semibold hover:underline">abrasive blasting</a></span></li>
+              <li class="flex gap-2"><span class="text-primary shrink-0">→</span><span>Prep where dry dust is the concern: <a href="/services/vapor-dustless-blasting/" class="text-primary font-semibold hover:underline">vapor blasting</a></span></li>
+              <li class="flex gap-2"><span class="text-primary shrink-0">→</span><span>Thick packed sludge: scraped out first, then dry ice for the detail cleaning</span></li>
+              <li class="flex gap-2"><span class="text-primary shrink-0">→</span><span>Hard, bonded buildup or galling on dies: die shop work, not cleaning</span></li>
+            </ul>
+          </div>
+        </div>
+        <a href="/blasting-surface-prep-guide/#compare" data-track="Compare Methods Click" class="inline-block mt-6 text-primary font-semibold hover:underline text-[17px]">Compare dry ice, abrasive, and vapor blasting &rarr;</a>
       </div>
     </div>
   </section>
@@ -142,6 +178,39 @@ import PageBanner from "../../components/PageBanner.astro";
             <p class="text-body text-[16px]">{item.a}</p>
           </div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured job + next step -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="max-w-[1100px] mx-auto px-6 grid lg:grid-cols-2 gap-12 items-start">
+      <div>
+        <h2 class="font-heading text-[26px] md:text-[32px] font-semibold text-heading leading-[1.2]">See it on a CNC machine</h2>
+        <p class="text-body text-[16px] mt-3">Dry ice blasting a CNC machine in place, without disassembly.</p>
+        <div class="mt-5 max-w-[340px] bg-black">
+          <video controls playsinline preload="none" poster={poster.src} class="w-full" style="aspect-ratio: 9/16;">
+            <source src="/videos/warren-screw-dry-ice-cnc-1.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="mt-5 space-y-2">
+          <a href="/gallery/warren-screw-cnc-dry-ice-blasting/" class="block text-primary font-semibold hover:underline">Full CNC project: Dry-Ice Blasting a CNC Machine &rarr;</a>
+          <a href="/blog/dry-ice-blasting-stamping-presses-dies-shutdown/" class="block text-primary font-semibold hover:underline">Planning press and die cleaning in a shutdown &rarr;</a>
+        </div>
+      </div>
+      <div>
+        <h2 class="font-heading text-[26px] md:text-[32px] font-semibold text-heading leading-[1.2]">Discuss your project</h2>
+        <p class="text-body text-[16px] mt-4">Have these handy when you reach out:</p>
+        <ul class="mt-3 space-y-2">
+          {["What needs cleaning: machines, presses, dies, panels", "What the buildup is: grease, lube, drawing compound, soot", "Photos of the equipment and the area around it", "When the equipment will be available: shutdown dates and shifts", "Anything that has to stay energized"].map(t => (
+            <li class="text-body text-[16px] flex gap-2"><span class="text-primary shrink-0">→</span>{t}</li>
+          ))}
+        </ul>
+        <p class="text-body text-[15px] mt-4">Photos can be emailed to <a href="mailto:info@blastingjack.com" class="text-primary font-semibold hover:underline">info@blastingjack.com</a>.</p>
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <a href="/#contact" data-track="Discuss Project Click" class="inline-block text-center bg-primary text-white font-semibold text-[17px] px-[32px] py-[16px] border-2 border-primary hover:bg-primary-hover transition-colors">Discuss Your Project</a>
+          <a href="tel:8106026809" class="inline-flex items-center justify-center gap-2 text-primary font-semibold text-[17px] px-[32px] py-[16px] border-2 border-primary hover:bg-primary hover:text-white transition-colors"><i class="fa-solid fa-phone" aria-hidden="true"></i> Talk to an Expert</a>
+        </div>
       </div>
     </div>
   </section>

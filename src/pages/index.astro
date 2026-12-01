@@ -205,6 +205,9 @@ const partners = [
           <i class="fa-solid fa-phone" aria-hidden="true"></i> Talk to an Expert
         </a>
       </div>
+      <a href="/blasting-surface-prep-guide/#compare" data-track="Compare Methods Click" class="inline-block mt-6 text-white font-semibold text-[17px] underline underline-offset-4 decoration-white/60 hover:decoration-white reveal" style="transition-delay:400ms">
+        Compare Blasting Methods &rarr;
+      </a>
     </div>
   </section>
 
@@ -308,6 +311,28 @@ const partners = [
           </div>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- What are you trying to remove? -->
+  <section class="py-12 md:py-16 bg-white">
+    <div class="max-w-[1100px] mx-auto px-6">
+      <h2 class="font-heading text-[28px] md:text-[36px] font-medium leading-[1.2] tracking-[-0.03em] text-center reveal">What are you trying to remove?</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-4 stagger-children">
+        {[
+          { text: "Remove rust or old coatings from steel", method: "Abrasive Blasting", href: "/services/abrasive-blasting/", slug: "abrasive" },
+          { text: "Clean grease, soot, or buildup from equipment", method: "Dry Ice Blasting", href: "/services/dry-ice-blasting/", slug: "dry-ice" },
+          { text: "Prepare a surface where dust is a concern", method: "Vapor/Dustless Blasting", href: "/services/vapor-dustless-blasting/", slug: "vapor" },
+        ].map((item) => (
+          <a href={item.href} data-track="Remove Picker Click" data-track-method={item.slug} class="block border border-gray-200 p-6 hover:border-primary hover:shadow-md transition-all">
+            <span class="block text-heading font-semibold text-[18px] leading-snug">{item.text}</span>
+            <span class="block text-primary font-semibold text-[16px] mt-3">{item.method} &rarr;</span>
+          </a>
+        ))}
+      </div>
+      <p class="text-center text-body text-[16px] mt-6">
+        Not sure? <a href="/blasting-surface-prep-guide/#compare" data-track="Compare Methods Click" class="text-primary font-semibold hover:underline">Compare blasting methods</a>
+      </p>
     </div>
   </section>
 

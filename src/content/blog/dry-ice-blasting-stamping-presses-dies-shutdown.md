@@ -5,6 +5,15 @@ pubDate: 2025-12-16
 author: "Blasting Jack Team"
 tags: ["Dry Ice Blasting", "stamping press cleaning", "die cleaning", "plant shutdown", "industrial cleaning", "Michigan manufacturing"]
 draft: false
+nextStep:
+  heading: "Planning press cleaning for your next shutdown?"
+  service: { href: "/services/dry-ice-blasting/", label: "Dry Ice Blasting Services" }
+  intro: "Tell us what needs cleaning and when the presses will be available, and we'll plan the work to fit the window. Have these handy:"
+  bring:
+    - "Which presses and dies need cleaning, in priority order"
+    - "What the buildup is: drawing compound, lube, oil, fines"
+    - "Photos of the presses, bolsters, dies, and pits"
+    - "When the presses will be available: shutdown dates and shifts"
 ---
 
 Stamping presses collect a mess: drawing compound, lube, oil mist, metal fines, and caked-on buildup on the bolster, slide, frame, and everywhere under the dies. Shutdowns are the time to clean them. Shutdowns are also short, and every crew in the plant needs the same window.

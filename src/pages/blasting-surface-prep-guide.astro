@@ -1,0 +1,229 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageBanner from "../components/PageBanner.astro";
+
+const methods = [
+  {
+    name: "Dry Abrasive Blasting",
+    href: "/services/abrasive-blasting/",
+    slug: "abrasive",
+    bestFor: "Removing rust, mill scale, and old coatings from steel before it gets recoated: structural steel, tanks, equipment, and fabricated parts.",
+    jobType: "Coating removal and surface profile. It cleans the surface and cuts the anchor profile a coating needs to bond, in one step.",
+    cleanup: "Spent abrasive plus the rust and coating that came off. It all has to be contained, collected, and disposed of.",
+    confirm: [
+      "The coating spec or product data sheet: required SSPC cleanliness level and profile range",
+      "Whether the old paint contains lead or other regulated materials",
+      "What's nearby that has to be protected from dust and media",
+    ],
+  },
+  {
+    name: "Vapor Abrasive Blasting",
+    href: "/services/vapor-dustless-blasting/",
+    slug: "vapor",
+    bestFor: "Blasting where dry dust would be a problem: occupied or semi-occupied buildings, historic brick and masonry, urban sites, and areas where other trades are working.",
+    jobType: "Coating removal and surface profile. Water mixed with the abrasive cuts down airborne dust compared to dry blasting.",
+    cleanup: "A wet slurry of water, spent media, and removed material that has to be collected and managed.",
+    confirm: [
+      "Whether the surface and the area around it can tolerate water",
+      "How fast coating can follow on bare steel, since flash rust can start quickly",
+      "How the slurry will be collected and disposed of on your site",
+    ],
+  },
+  {
+    name: "Dry Ice Blasting",
+    href: "/services/dry-ice-blasting/",
+    slug: "dry-ice",
+    bestFor: "Cleaning production equipment in place: grease, oil, lube, soot, ink and adhesive residue, and buildup on presses, dies, CNC machines, and processing lines.",
+    jobType: "Cleaning only. It does not create a surface profile and isn't the tool for heavy rust or coating prep.",
+    cleanup: "No blast media left behind. The material that came off the equipment still lands on the floor and has to be collected.",
+    confirm: [
+      "Ventilation: CO₂ builds up in enclosed areas and settles in pits",
+      "Lockout/tagout and what (if anything) has to stay energized, per your safety team",
+      "Whether the buildup is soft enough to come off, or bonded and needs another method",
+    ],
+  },
+];
+
+const examples = [
+  { href: "/gallery/warren-screw-cnc-dry-ice-blasting/", title: "Dry-Ice Blasting a CNC Machine", method: "Dry ice" },
+  { href: "/gallery/dry-ice-machine-cleaning/", title: "Dry-Ice Blasting for Machine Cleaning", method: "Dry ice" },
+  { href: "/gallery/interior-vapor-blasting-deck-column/", title: "Interior Vapor Blasting: Deck and Column", method: "Vapor abrasive" },
+  { href: "/gallery/vapor-blasting-warehouse-ceiling-deck/", title: "Vapor Blasting a Warehouse Ceiling Deck", method: "Vapor abrasive" },
+  { href: "/gallery/mobile-blasting-mill-scale-pipes/", title: "Mobile Blasting: Removing Mill Scale for a Pipe Manufacturer", method: "Dry abrasive" },
+  { href: "/gallery/taylor-structural-steel-blast-prime/", title: "New Construction Structural Steel Blast & Prime", method: "Dry abrasive" },
+];
+
+const sendList = [
+  "Photos of the surface or equipment, plus a wide shot of the area around it",
+  "What's on it: rust, mill scale, paint, grease, lube, soot",
+  "Size and quantity: square footage, piece count, or number of machines",
+  "The coating spec or product data sheet, if the surface is being recoated",
+  "Location and access: indoor or outdoor, heights, what's next to the work area",
+  "Your schedule: shutdown dates, shifts available, or when you need it done",
+];
+
+const h2 = "font-heading text-[28px] md:text-[36px] font-semibold text-heading leading-[1.2] tracking-[-0.03em]";
+const linkCls = "text-primary font-semibold hover:underline";
+---
+
+<Layout
+  title="Blasting & Surface Prep Guide: Abrasive vs. Vapor vs. Dry Ice | Blasting Jack"
+  description="Compare dry abrasive, vapor abrasive, and dry ice blasting: what each is used for, what's left to clean up, and what to confirm before choosing. Plus mobile vs. shop blasting, containment, and what drives a quote."
+  canonical="https://blastingjack.com/blasting-surface-prep-guide/"
+>
+  <Header />
+  <PageBanner
+    label="Project Guides"
+    title="Blasting & Surface Prep Guide"
+    subtitle="Which method fits your job, what it leaves behind, and what to send us for an estimate."
+  />
+
+  <!-- Comparison -->
+  <section id="compare" class="py-14 md:py-20 bg-white scroll-mt-28">
+    <div class="max-w-[1300px] mx-auto px-6">
+      <h2 class={h2}>Compare blasting methods</h2>
+      <p class="text-body text-[17px] mt-4 max-w-[820px] leading-relaxed">
+        The first question is whether the job is <strong>cleaning</strong> (getting grease or buildup off) or <strong>surface prep</strong> (removing rust or coatings and creating a profile for a new coating). That usually narrows it to one method. Site conditions decide the rest.
+      </p>
+      <div class="mt-10 grid lg:grid-cols-3 gap-6">
+        {methods.map((m) => (
+          <article class="border border-gray-200 shadow-sm flex flex-col">
+            <div class="bg-dark text-white px-6 py-5">
+              <h3 class="font-heading text-[22px] font-semibold">{m.name}</h3>
+            </div>
+            <dl class="px-6 py-5 space-y-5 flex-1">
+              <div>
+                <dt class="font-heading text-[13px] uppercase tracking-wide text-primary font-semibold">Typically used for</dt>
+                <dd class="text-body text-[16px] mt-1 leading-relaxed">{m.bestFor}</dd>
+              </div>
+              <div>
+                <dt class="font-heading text-[13px] uppercase tracking-wide text-primary font-semibold">Cleaning, coating removal, or profile?</dt>
+                <dd class="text-body text-[16px] mt-1 leading-relaxed">{m.jobType}</dd>
+              </div>
+              <div>
+                <dt class="font-heading text-[13px] uppercase tracking-wide text-primary font-semibold">What's left to clean up</dt>
+                <dd class="text-body text-[16px] mt-1 leading-relaxed">{m.cleanup}</dd>
+              </div>
+              <div>
+                <dt class="font-heading text-[13px] uppercase tracking-wide text-primary font-semibold">Confirm before choosing it</dt>
+                <dd class="mt-1">
+                  <ul class="space-y-1.5">
+                    {m.confirm.map((c) => (
+                      <li class="text-body text-[16px] leading-relaxed flex gap-2"><span class="text-primary shrink-0">→</span>{c}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+            <div class="px-6 pb-6">
+              <a href={m.href} data-track="Guide Method Click" data-track-method={m.slug} class="inline-block w-full text-center bg-primary text-white font-semibold text-[16px] px-6 py-[14px] border-2 border-primary hover:bg-primary-hover transition-colors">
+                {m.name} Details &rarr;
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="text-body text-[15px] mt-6">
+        Not sure which one fits? <a href="/#contact" data-track="Discuss Project Click" class={linkCls}>Discuss your project</a> or <a href="tel:8106026809" class={linkCls}>talk to an expert</a> and we'll tell you what we'd use and why.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mobile vs shop -->
+  <section class="py-14 md:py-20 bg-light-bg">
+    <div class="max-w-[1000px] mx-auto px-6">
+      <h2 class={h2}>Mobile blasting vs. sending parts to a shop</h2>
+      <p class="text-body text-[17px] mt-4 leading-relaxed">
+        Blasting Jack's crews are mobile: we bring the equipment to your plant, yard, or job site. That usually makes the most sense when the pieces are big, heavy, already installed, or expensive to move, and when there's enough work to justify setting up. Sending parts out tends to fit smaller pieces and small lots, as long as they ship easily and you don't mind the freight both ways.
+      </p>
+      <p class="text-body text-[17px] mt-4 leading-relaxed">
+        Either way, staging matters. Pieces laid out with room to work around them, and a plan for turning them over, keep the crew blasting instead of waiting on a forklift.
+      </p>
+      <p class="mt-4 text-[16px]">
+        Read more: <a href="/blog/mill-scale-removal-mobile-vs-shop-blasting/" class={linkCls}>Mill Scale Removal: Mobile vs. Shop Blasting</a> · <a href="/services/mobile-sandblasting/" class={linkCls}>Mobile Sandblasting</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Containment -->
+  <section class="py-14 md:py-20 bg-white">
+    <div class="max-w-[1000px] mx-auto px-6">
+      <h2 class={h2}>Containment and cleanup</h2>
+      <p class="text-body text-[17px] mt-4 leading-relaxed">
+        Every method leaves something behind: spent abrasive with dry blasting, wet slurry with vapor blasting, and the removed buildup itself with dry ice. Containment is planned around what's next to the work area: production equipment, product, vehicles, people, or other trades. That's why we walk the site before we price the job.
+      </p>
+      <p class="text-body text-[17px] mt-4 leading-relaxed">
+        If the old coating contains lead or other regulated materials, containment and disposal requirements change, and that gets addressed during planning, not after blasting starts.
+      </p>
+      <p class="mt-4 text-[16px]">
+        Read more: <a href="/services/containment-site-protection/" class={linkCls}>Containment & Site Protection</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Quote drivers -->
+  <section class="py-14 md:py-20 bg-light-bg">
+    <div class="max-w-[1000px] mx-auto px-6">
+      <h2 class={h2}>What drives the price</h2>
+      <ul class="mt-6 grid sm:grid-cols-2 gap-4">
+        {[
+          ["Size and access", "Square footage or piece count, plus heights, lifts, and tight spaces."],
+          ["What's on the surface", "Light rust is quicker than heavy mill scale or multi-coat systems. Lead paint adds containment and disposal."],
+          ["Prep standard", "A higher SSPC cleanliness level or a specific profile range takes more time per square foot."],
+          ["Containment and disposal", "How much has to be protected, and what has to be hauled away."],
+          ["Setup and schedule", "Mobilization, staging, and whether work has to fit a shutdown, nights, or weekends."],
+          ["Handling, masking, and volume", "On repeat parts, turning, masking, and edge work often cost more than the blasting. Steady volume brings the per-piece price down."],
+        ].map(([t, d]) => (
+          <li class="bg-white border border-gray-100 p-5">
+            <h3 class="font-heading text-[18px] font-semibold text-heading">{t}</h3>
+            <p class="text-body text-[15px] mt-1 leading-relaxed">{d}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-[16px]">
+        Read more: <a href="/blog/sandblasting-cost-michigan/" class={linkCls}>Sandblasting Cost in Michigan</a> · <a href="/blog/production-abrasive-blasting-aluminum-steel/" class={linkCls}>Repeat-Batch Blasting for Aluminum and Steel</a> · <a href="/blog/dry-ice-blasting-stamping-presses-dies-shutdown/" class={linkCls}>Dry Ice Blasting Presses During Shutdowns</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Job examples -->
+  <section class="py-14 md:py-20 bg-white">
+    <div class="max-w-[1100px] mx-auto px-6">
+      <h2 class={h2}>Job examples by method</h2>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {examples.map((e) => (
+          <a href={e.href} class="flex items-start gap-3 p-5 border border-gray-100 shadow-sm hover:shadow-md hover:border-primary/40 transition-all">
+            <span class="text-primary font-bold">→</span>
+            <span>
+              <span class="block font-heading font-semibold text-heading text-[16px]">{e.title}</span>
+              <span class="block text-body text-[13px] mt-1 uppercase tracking-wide">{e.method}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What to send -->
+  <section id="what-to-send" class="py-14 md:py-20 bg-light-bg">
+    <div class="max-w-[1000px] mx-auto px-6">
+      <h2 class={h2}>What to have ready for an estimate</h2>
+      <ul class="mt-6 space-y-3">
+        {sendList.map((s) => (
+          <li class="text-body text-[17px] leading-relaxed flex gap-3"><span class="text-primary font-bold shrink-0">→</span>{s}</li>
+        ))}
+      </ul>
+      <p class="text-body text-[16px] mt-6">
+        Start with the estimate form and a short description. Photos and spec sheets can be emailed to <a href="mailto:info@blastingjack.com" class={linkCls}>info@blastingjack.com</a>.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="/#contact" data-track="Discuss Project Click" class="inline-block text-center bg-primary text-white font-semibold text-[18px] px-[40px] py-[18px] border-2 border-primary hover:bg-primary-hover transition-colors">Discuss Your Project</a>
+        <a href="tel:8106026809" class="inline-flex items-center justify-center gap-2 text-primary font-semibold text-[18px] px-[40px] py-[18px] border-2 border-primary hover:bg-primary hover:text-white transition-colors"><i class="fa-solid fa-phone" aria-hidden="true"></i> Talk to an Expert</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
