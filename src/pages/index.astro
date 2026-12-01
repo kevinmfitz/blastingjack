@@ -159,10 +159,10 @@ const partners = [
   <Header />
 
   <!-- Hero -->
-  <section class="relative min-h-[600px] md:min-h-[700px] flex items-center overflow-hidden">
+  <section id="hero" class="relative min-h-[600px] md:min-h-[700px] flex items-center overflow-hidden">
     <Image
       src={heroBg}
-      alt=""
+      alt="Blasting Jack crews blasting and coating the structural steel over the waiting room at Ford's Michigan Central Station in Detroit."
       class="absolute inset-0 w-full h-full object-cover object-left-top"
       widths={[640, 1024, 1440, 1920]}
       sizes="100vw"
@@ -170,21 +170,20 @@ const partners = [
       fetchpriority="high"
     />
     <div class="absolute inset-0 bg-black/50"></div>
-    <div class="relative z-10 max-w-[1400px] mx-auto px-6 py-32 md:py-40 w-full text-center">
-      <div class="relative max-w-[900px] mx-auto reveal">
-        <h1 class="font-heading text-[40px] md:text-[60px] lg:text-[80px] font-semibold leading-[1.1] tracking-[-0.045em]" style="color: #ffffff;">
-          Restoring Surfaces, Protecting Your Assets
-        </h1>
-        <span class="group relative inline-block mt-4 lg:mt-0 lg:absolute lg:-right-16 lg:top-1/2 lg:-translate-y-1/2">
-          <button type="button" aria-label="About this photo" aria-describedby="hero-photo-info" class="w-10 h-10 rounded-full bg-white/15 border border-white/40 text-white flex items-center justify-center hover:bg-white/30 focus:bg-white/30 focus:outline-none transition-colors">
-            <i class="fa-solid fa-circle-info text-[18px]" aria-hidden="true"></i>
-          </button>
-          <span id="hero-photo-info" role="tooltip" class="pointer-events-none absolute z-20 top-full mt-3 left-1/2 -translate-x-1/2 lg:left-auto lg:right-0 lg:translate-x-0 w-[280px] bg-white text-heading text-left text-[14px] leading-snug p-4 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-200">
-            <strong class="block text-primary mb-1">About this photo</strong>
-            Blasting Jack crews blasting and coating the structural steel over the waiting room at Ford's Michigan Central Station in Detroit.
-          </span>
-        </span>
+    <!-- Invisible hover zones on either side of the headline (desktop) -->
+    <div data-hero-zone class="absolute inset-y-0 left-0 z-20 w-[max(12%,calc((100%-900px)/2))]" aria-hidden="true"></div>
+    <div data-hero-zone class="absolute inset-y-0 right-0 z-20 w-[max(12%,calc((100%-900px)/2))]" aria-hidden="true"></div>
+    <!-- Photo caption, shown while hovering a side zone (desktop) or after tapping the photo (mobile) -->
+    <div id="hero-photo-info" class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-6 opacity-0 transition-opacity duration-300" aria-hidden="true">
+      <div class="bg-white max-w-[560px] w-full p-6 md:p-8 shadow-2xl text-center">
+        <p class="font-heading text-primary font-semibold text-[15px] md:text-[16px] uppercase tracking-wide">About this photo</p>
+        <p class="text-heading text-[20px] md:text-[24px] leading-snug mt-3">Blasting Jack crews blasting and coating the structural steel over the waiting room at Ford's Michigan Central Station in Detroit.</p>
       </div>
+    </div>
+    <div id="hero-content" class="relative z-10 max-w-[1400px] mx-auto px-6 py-32 md:py-40 w-full text-center transition-opacity duration-300">
+      <h1 class="font-heading text-[40px] md:text-[60px] lg:text-[80px] font-semibold leading-[1.1] tracking-[-0.045em] max-w-[900px] mx-auto reveal" style="color: #ffffff;">
+        Restoring Surfaces, Protecting Your Assets
+      </h1>
       <p class="text-white text-[18px] md:text-[20px] mt-6 max-w-[600px] mx-auto reveal" style="transition-delay:150ms">
         Your trusted partner for mobile sandblasting and surface preparation services in Michigan.
       </p>
@@ -197,6 +196,40 @@ const partners = [
       </a>
     </div>
   </section>
+
+<script>
+  // Hero photo caption: hover either side of the headline on desktop, tap the photo on touch screens.
+  const hero = document.getElementById("hero");
+  const info = document.getElementById("hero-photo-info");
+  const content = document.getElementById("hero-content");
+  if (hero && info && content) {
+    let open = false;
+    const setOpen = (v: boolean) => {
+      open = v;
+      info.style.opacity = v ? "1" : "0";
+      info.setAttribute("aria-hidden", v ? "false" : "true");
+      content.style.opacity = v ? "0" : "1";
+      content.style.pointerEvents = v ? "none" : "";
+    };
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const zones = hero.querySelectorAll<HTMLElement>("[data-hero-zone]");
+    if (canHover) {
+      zones.forEach((z) => {
+        z.addEventListener("mouseenter", () => setOpen(true));
+        z.addEventListener("mouseleave", () => setOpen(false));
+      });
+    } else {
+      zones.forEach((z) => (z.style.display = "none"));
+      hero.addEventListener("click", (e) => {
+        if (!open && (e.target as HTMLElement).closest("a")) return; // let the estimate button work
+        setOpen(!open);
+      });
+      document.addEventListener("click", (e) => {
+        if (open && !hero.contains(e.target as Node)) setOpen(false);
+      });
+    }
+  }
+</script>
 
   <!-- Challenges -->
   <section class="py-16 md:py-24 bg-white">
