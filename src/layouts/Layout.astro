@@ -88,8 +88,13 @@ const pageSchemas = [businessSchema, breadcrumbSchema, ...schema].filter(Boolean
     <ClientRouter />
     <Analytics />
   </head>
-  <body>
+  <body class="pb-[68px] lg:pb-0">
     <slot />
+    <!-- Mobile sticky call bar -->
+    <div class="lg:hidden fixed bottom-0 inset-x-0 z-[60] grid grid-cols-2 shadow-[0_-4px_16px_rgba(0,0,0,0.15)]">
+      <a href="tel:8106026809" class="flex items-center justify-center gap-2 bg-primary text-white font-semibold text-[16px] h-[68px]"><i class="fa-solid fa-phone" aria-hidden="true"></i> Talk to an Expert</a>
+      <a href="/#contact" class="flex items-center justify-center bg-dark text-white font-semibold text-[16px] h-[68px]">Free Estimate</a>
+    </div>
     <script>
       import { track } from "@vercel/analytics";
 

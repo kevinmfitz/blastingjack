@@ -1,0 +1,22 @@
+---
+interface Step { title: string; desc: string }
+interface Props { heading: string; intro?: string; steps: Step[] }
+const { heading, intro, steps } = Astro.props;
+---
+
+<section class="py-16 md:py-20 bg-white">
+  <div class="max-w-[1100px] mx-auto px-6">
+    <h2 class="font-heading text-[28px] md:text-[36px] font-semibold text-heading leading-[1.2] tracking-[-0.03em]">{heading}</h2>
+    {intro && <p class="text-body text-[17px] mt-4 max-w-[760px] leading-relaxed">{intro}</p>}
+    <ol class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {steps.map((step, i) => (
+        <li class="border border-gray-100 shadow-sm p-6">
+          <span class="w-10 h-10 bg-primary text-white font-heading font-semibold flex items-center justify-center">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="font-heading text-[18px] font-semibold text-heading mt-4">{step.title}</h3>
+          <p class="text-body text-[15px] mt-2 leading-relaxed">{step.desc}</p>
+        </li>
+      ))}
+    </ol>
+    <a href="tel:8106026809" class="inline-flex items-center gap-2 mt-10 bg-primary text-white font-semibold text-[17px] px-[32px] py-[16px] border-2 border-primary hover:bg-primary-hover transition-all duration-300"><i class="fa-solid fa-phone" aria-hidden="true"></i> Talk to an Expert</a>
+  </div>
+</section>
