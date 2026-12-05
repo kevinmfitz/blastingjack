@@ -297,6 +297,34 @@ const partners = [
     </div>
   </section>
 
+  <!-- Process -->
+  <section id="process" class="py-16 md:py-24 bg-white border-t border-gray-100">
+    <div class="max-w-[1400px] mx-auto px-6">
+      <h2 class="font-heading text-[32px] md:text-[48px] font-medium leading-[1.2] tracking-[-0.045em] text-center reveal">
+        From Rust to Ready: Our 4-Step Process
+      </h2>
+      <p class="text-body text-center max-w-[760px] mx-auto mt-4 reveal">
+        Never hired a blasting contractor before? Here's how a job with us works, start to finish.
+      </p>
+      <div class="relative mt-14 reveal" style="transition-delay:150ms">
+        <!-- Connecting line (desktop only) -->
+        <div class="hidden lg:block absolute top-7 left-[12.5%] right-[12.5%] h-[2px] bg-dark/80 z-0"></div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {processSteps.map((step) => (
+            <div class="text-center">
+              <div class="w-14 h-14 bg-primary text-white flex items-center justify-center mx-auto relative z-10">
+                <i class={`fa-solid ${step.icon} text-[20px]`}></i>
+              </div>
+              <span class="font-heading text-[14px] text-body mt-4 block">{step.num}</span>
+              <h3 class="font-heading text-[18px] md:text-[20px] font-semibold text-heading mt-1">{step.title}</h3>
+              <p class="text-body text-[15px] mt-3 leading-relaxed max-w-[300px] mx-auto">{step.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Services -->
   <section id="services" class="py-16 md:py-24 bg-light-bg">
     <div class="max-w-[1400px] mx-auto px-6">
@@ -583,34 +611,6 @@ const partners = [
             <Image src={p.src} alt={p.alt} width={p.w} height={p.h} class="h-[50px] md:h-[70px] w-auto object-contain" />
           </div>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Process -->
-  <section class="py-16 md:py-24 bg-white">
-    <div class="max-w-[1400px] mx-auto px-6">
-      <h2 class="font-heading text-[32px] md:text-[48px] font-medium leading-[1.2] tracking-[-0.045em] text-center reveal">
-        From Rust to Ready: Our 4-Step Process
-      </h2>
-      <p class="text-body text-center max-w-[760px] mx-auto mt-4 reveal">
-        Never hired a blasting contractor before? Here's how a job with us works, start to finish.
-      </p>
-      <div class="relative mt-14 reveal" style="transition-delay:150ms">
-        <!-- Connecting line (desktop only) -->
-        <div class="hidden lg:block absolute top-7 left-[12.5%] right-[12.5%] h-[2px] bg-dark/80 z-0"></div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {processSteps.map((step) => (
-            <div class="text-center">
-              <div class="w-14 h-14 bg-primary text-white flex items-center justify-center mx-auto relative z-10">
-                <i class={`fa-solid ${step.icon} text-[20px]`}></i>
-              </div>
-              <span class="font-heading text-[14px] text-body mt-4 block">{step.num}</span>
-              <h3 class="font-heading text-[18px] md:text-[20px] font-semibold text-heading mt-1">{step.title}</h3>
-              <p class="text-body text-[15px] mt-3 leading-relaxed max-w-[300px] mx-auto">{step.desc}</p>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   </section>
