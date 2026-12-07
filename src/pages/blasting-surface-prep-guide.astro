@@ -6,7 +6,7 @@ import PageBanner from "../components/PageBanner.astro";
 
 const methods = [
   {
-    name: "Dry Abrasive Blasting",
+    name: "Abrasive Blasting",
     href: "/services/abrasive-blasting/",
     slug: "abrasive",
     bestFor: "Removing rust, mill scale, and old coatings from steel before it gets recoated: structural steel, tanks, equipment, and fabricated parts.",
@@ -19,16 +19,16 @@ const methods = [
     ],
   },
   {
-    name: "Vapor Abrasive Blasting",
-    href: "/services/vapor-dustless-blasting/",
-    slug: "vapor",
-    bestFor: "Blasting where dry dust would be a problem: occupied or semi-occupied buildings, historic brick and masonry, urban sites, and areas where other trades are working.",
-    jobType: "Coating removal and surface profile. Water mixed with the abrasive cuts down airborne dust compared to dry blasting.",
-    cleanup: "A wet slurry of water, spent media, and removed material that has to be collected and managed.",
+    name: "High Pressure Water Blasting",
+    href: "/services/uhp-water-blasting/",
+    slug: "uhp-water",
+    bestFor: "Stripping coatings, rust, and contamination with water alone at up to 40,000 PSI: tank interiors, concrete, and sites where abrasive dust or spent media can't be tolerated.",
+    jobType: "Coating and rust removal. No abrasive is used, so it doesn't cut a new profile. It strips back to the profile already in the steel, and it washes off soluble salts while it works.",
+    cleanup: "Water plus the coating and rust that came off. No spent abrasive, but the water and debris still have to be collected and managed.",
     confirm: [
-      "Whether the surface and the area around it can tolerate water",
+      "Whether the existing profile meets the coating spec, or the steel needs a profile cut first",
       "How fast coating can follow on bare steel, since flash rust can start quickly",
-      "How the slurry will be collected and disposed of on your site",
+      "How the water and debris will be collected and disposed of on your site",
     ],
   },
   {
@@ -51,8 +51,8 @@ const examples = [
   { href: "/gallery/dry-ice-machine-cleaning/", title: "Dry-Ice Blasting for Machine Cleaning", method: "Dry ice" },
   { href: "/gallery/interior-vapor-blasting-deck-column/", title: "Interior Vapor Blasting: Deck and Column", method: "Vapor abrasive" },
   { href: "/gallery/vapor-blasting-warehouse-ceiling-deck/", title: "Vapor Blasting a Warehouse Ceiling Deck", method: "Vapor abrasive" },
-  { href: "/gallery/mobile-blasting-mill-scale-pipes/", title: "Mobile Blasting: Removing Mill Scale for a Pipe Manufacturer", method: "Dry abrasive" },
-  { href: "/gallery/taylor-structural-steel-blast-prime/", title: "New Construction Structural Steel Blast & Prime", method: "Dry abrasive" },
+  { href: "/gallery/mobile-blasting-mill-scale-pipes/", title: "Mobile Blasting: Removing Mill Scale for a Pipe Manufacturer", method: "Abrasive" },
+  { href: "/gallery/taylor-structural-steel-blast-prime/", title: "New Construction Structural Steel Blast & Prime", method: "Abrasive" },
 ];
 
 const sendList = [
@@ -69,8 +69,8 @@ const linkCls = "text-primary font-semibold hover:underline";
 ---
 
 <Layout
-  title="Blasting & Surface Prep Guide: Abrasive vs. Vapor vs. Dry Ice | Blasting Jack"
-  description="Compare dry abrasive, vapor abrasive, and dry ice blasting: what each is used for, what's left to clean up, and what to confirm before choosing. Plus mobile vs. shop blasting, containment, and what drives a quote."
+  title="Blasting & Surface Prep Guide: Abrasive vs. Water vs. Dry Ice | Blasting Jack"
+  description="Compare abrasive, high pressure water, and dry ice blasting: what each is used for, what's left to clean up, and what to confirm before choosing. Plus mobile vs. shop blasting, containment, and what drives a quote."
   canonical="https://blastingjack.com/blasting-surface-prep-guide/"
 >
   <Header />
@@ -152,7 +152,7 @@ const linkCls = "text-primary font-semibold hover:underline";
     <div class="max-w-[1000px] mx-auto px-6">
       <h2 class={h2}>Containment and cleanup</h2>
       <p class="text-body text-[17px] mt-4 leading-relaxed">
-        Every method leaves something behind: spent abrasive with dry blasting, wet slurry with vapor blasting, and the removed buildup itself with dry ice. Containment is planned around what's next to the work area: production equipment, product, vehicles, people, or other trades. That's why we walk the site before we price the job.
+        Every method leaves something behind: spent abrasive with abrasive blasting, water and stripped coating with water blasting, and the removed buildup itself with dry ice. Containment is planned around what's next to the work area: production equipment, product, vehicles, people, or other trades. That's why we walk the site before we price the job.
       </p>
       <p class="text-body text-[17px] mt-4 leading-relaxed">
         If the old coating contains lead or other regulated materials, containment and disposal requirements change, and that gets addressed during planning, not after blasting starts.
